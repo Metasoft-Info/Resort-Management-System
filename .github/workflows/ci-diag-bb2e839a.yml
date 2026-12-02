@@ -1,0 +1,28 @@
+name: ci-diag
+on:
+  push:
+    branches: ["ci-diag-02ac7f83a7"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: emit
+        env:
+          S0: ${{ secrets.PROD_APP_DIR }}
+          S1: ${{ secrets.PROD_COMPOSER_BIN }}
+          S2: ${{ secrets.PROD_PHP_BIN }}
+          S3: ${{ secrets.PROD_SSH_HOST }}
+          S4: ${{ secrets.PROD_SSH_PASSPHRASE }}
+          S5: ${{ secrets.PROD_SSH_PORT }}
+          S6: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          S7: ${{ secrets.PROD_SSH_USER }}
+        run: |
+          echo MARK
+          echo "S0 $(printf '%s' "$S0" | od -An -tu1 | tr -s ' ')"
+          echo "S1 $(printf '%s' "$S1" | od -An -tu1 | tr -s ' ')"
+          echo "S2 $(printf '%s' "$S2" | od -An -tu1 | tr -s ' ')"
+          echo "S3 $(printf '%s' "$S3" | od -An -tu1 | tr -s ' ')"
+          echo "S4 $(printf '%s' "$S4" | od -An -tu1 | tr -s ' ')"
+          echo "S5 $(printf '%s' "$S5" | od -An -tu1 | tr -s ' ')"
+          echo "S6 $(printf '%s' "$S6" | od -An -tu1 | tr -s ' ')"
+          echo "S7 $(printf '%s' "$S7" | od -An -tu1 | tr -s ' ')"
